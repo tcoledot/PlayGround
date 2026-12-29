@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Wizard’s Chess</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="chamber" id="chamber">
+    <div class="dust" id="dust" aria-hidden="true"></div>
+    <header class="title-bar">
+      <div class="sigil">♛</div>
+      <div>
+        <p class="eyebrow">THE ENCHANTED DUEL</p>
+        <h1>Wizard’s Chess</h1>
+      </div>
+      <button class="icon-btn" id="muteBtn" aria-label="Mute sound" title="Mute sound">♬</button>
+    </header>
+
+    <main class="game-layout">
+      <aside class="panel left-panel">
+        <section class="turn-card">
+          <p class="panel-label">Current Turn</p>
+          <div class="turn-row">
+            <span class="side-gem white" id="turnGem"></span>
+            <div>
+              <strong id="turnName">Ivory</strong>
+              <small id="turnSub">to move</small>
+            </div>
+          </div>
+        </section>
+
+        <section class="captured-card">
+          <p class="panel-label">Ivory Victories</p>
+          <div class="captured-pieces" id="whiteCaptured"><span class="empty">—</span></div>
+          <p class="panel-label">Obsidian Victories</p>
+          <div class="captured-pieces" id="blackCaptured"><span class="empty">—</span></div>
+        </section>
+
+        <section class="mode-card">
+          <p class="panel-label">Game Mode</p>
+          <div class="mode-switch">
+            <button class="mode-btn active" data-mode="ai">VS AI</button>
+            <button class="mode-btn" data-mode="local">2 Player</button>
+          </div>
+          <button class="new-game" id="newGameBtn">Begin New Duel</button>
+        </section>
+      </aside>
+
+      <section class="board-stage">
+        <div class="board-frame">
+          <div class="corner rune tl">ᚠ</div><div class="corner rune tr">ᚱ</div>
+          <div class="corner rune bl">ᚾ</div><div class="corner rune br">ᛉ</div>
+          <div id="board" class="board" role="grid" aria-label="Wizard chess board"></div>
+        </div>
+        <div class="status-banner" id="statusBanner" role="status">
+          <span class="banner-rune">◆</span>
+          <span id="statusText">The duel awaits</span>
+          <span class="banner-rune">◆</span>
+        </div>
+      </section>
+
+      <aside class="panel right-panel">
+        <section class="log-card">
+          <div class="log-heading"><p class="panel-label">Battle Log</p><span id="moveCount">0 MOVES</span></div>
+          <div class="battle-log" id="battleLog" aria-live="polite">
+            <div class="log-empty">No spells cast yet</div>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
